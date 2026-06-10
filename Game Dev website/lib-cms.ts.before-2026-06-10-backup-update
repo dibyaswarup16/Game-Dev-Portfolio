@@ -1,0 +1,415 @@
+export const CMS_STORAGE_KEY = "dibya-portfolio-cms";
+export const CMS_UPDATED_EVENT = "dibya-portfolio-cms-updated";
+
+export type CmsProject = {
+  id: string;
+  slug: string;
+  title: string;
+  type: string;
+  engine: string;
+  status: string;
+  customTags: string[];
+  description: string;
+  detailDescription: string;
+  tools: string;
+  thumbnail: string;
+  detailThumbnail: string;
+  screenshots: string[];
+  descriptionHeading: string;
+  gameplayHeading: string;
+  screenshotsHeading: string;
+  devlogHeading: string;
+  devlogDescription: string;
+  learningHeading: string;
+  difficultiesHeading: string;
+  solutionsHeading: string;
+  downloadsHeading: string;
+  videoUrl: string;
+  gameplayVideoFile: string;
+  devlogUrl: string;
+  apkUrl: string;
+  projectFileUrl: string;
+  githubUrl: string;
+  learned: string;
+  difficulties: string;
+  solutions: string;
+  future: string;
+};
+
+export type CmsArtwork = {
+  id: string;
+  title: string;
+  category: string;
+  image: string;
+};
+
+export type CmsDevlog = {
+  id: string;
+  title: string;
+  description: string;
+  youtubeUrl: string;
+};
+
+export type CmsCertificate = {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  linkEnabled: boolean;
+  linkUrl: string;
+};
+
+export type CmsAboutCard = {
+  id: string;
+  title: string;
+  description: string;
+};
+
+export type CmsContent = {
+  profile: {
+    name: string;
+    title: string;
+    about: string;
+    photo: string;
+    skills: string;
+    email: string;
+    socials: {
+      linktree: string;
+      github: string;
+      linkedin: string;
+      youtube: string;
+      instagram: string;
+    };
+  };
+  settings: {
+    heroText: string;
+    profileStatTitle: string;
+    profileStatText: string;
+    aboutCards: CmsAboutCard[];
+    contactTitle: string;
+    contactText: string;
+    viewProjectsLabel: string;
+    watchDevlogsLabel: string;
+    contactButtonLabel: string;
+    emailButtonLabel: string;
+    certificatesEnabled: boolean;
+    animationsEnabled: boolean;
+  };
+  projects: CmsProject[];
+  artworks: CmsArtwork[];
+  devlogs: CmsDevlog[];
+  certificates: CmsCertificate[];
+};
+
+export const defaultCmsContent: CmsContent = {
+  profile: {
+    name: "Dibya Swarup Mohalik",
+    title: "AI-Assisted Game Developer",
+    about:
+      "I am a Class 12 student and an AI-assisted game developer. I have been learning game development for around 3 years. I use Unity, C#, AI tools, and creative workflows to build games, fix bugs, debug systems, and improve my development process.",
+    photo: "",
+    skills:
+      "Unity\nC#\nAndroid Game Development\nAI-Assisted Coding\nDebugging\nBlender Basics\nUnreal Engine Learning\nGame Design\nLevel Design\nYouTube Devlogs",
+    email: "dibyaswarup16@gmail.com",
+    socials: {
+      linktree: "https://linktr.ee/XyberGamming",
+      github: "#",
+      linkedin: "https://www.linkedin.com/in/dibyaswarup-mohalik-29926b25b/",
+      youtube: "https://www.youtube.com/@XyberGamming",
+      instagram: "https://instagram.com/dibyaswarup16"
+    }
+  },
+  settings: {
+    heroText: "I build games using Unity, AI-assisted coding, debugging, and creative tools.",
+    profileStatTitle: "3 Years Learning",
+    profileStatText: "Unity, C#, AI-assisted workflows, mobile gameplay, Blender basics, and Unreal Engine learning.",
+    aboutCards: [
+      { id: "unity-first", title: "Unity first", description: "Focused on practical playable games." },
+      { id: "ai-assisted", title: "AI-assisted", description: "Uses AI for coding, debugging, ideas, and workflow support." },
+      { id: "android-focused", title: "Android focused", description: "Built and optimized a mobile runner game." }
+    ],
+    contactTitle: "Let's Build Something Awesome",
+    contactText:
+      "Want to talk about game development, my projects, technology, or simply connect? Feel free to send me an email.",
+    viewProjectsLabel: "View Projects",
+    watchDevlogsLabel: "Watch Devlogs",
+    contactButtonLabel: "Contact Me",
+    emailButtonLabel: "Send Me an Email",
+    certificatesEnabled: true,
+    animationsEnabled: true
+  },
+  projects: [
+    {
+      id: "rush-horizon",
+      slug: "rush-horizon",
+      title: "Rush Horizon",
+      type: "Android Runner Game",
+      engine: "Unity",
+      status: "Completed / Playable",
+      customTags: ["Mobile Controls", "Runner"],
+      description:
+        "Rush Horizon is my first complete Android runner game. It includes road running, obstacles, vehicles, player movement, animations, scoring, loading screen, mobile controls, and optimization work.",
+      detailDescription: "",
+      tools: "Unity\nC#\nAndroid\nAI debugging\nBlender basics",
+      thumbnail: "",
+      detailThumbnail: "",
+      screenshots: [],
+      descriptionHeading: "Description",
+      gameplayHeading: "Gameplay",
+      screenshotsHeading: "Screenshots",
+      devlogHeading: "YouTube Devlog",
+      devlogDescription: "A development video or devlog can be added here to show progress, gameplay, or build notes.",
+      learningHeading: "What I Learned",
+      difficultiesHeading: "What I Faced",
+      solutionsHeading: "How I Solved It",
+      downloadsHeading: "Downloads",
+      videoUrl: "#",
+      gameplayVideoFile: "",
+      devlogUrl: "#",
+      apkUrl: "#",
+      projectFileUrl: "#",
+      githubUrl: "#",
+      learned:
+        "Built a complete game loop from menu to playable scene.\nImproved mobile controls, scoring, and player feedback.\nLearned how small performance issues feel on real Android devices.",
+      difficulties:
+        "Mobile lag during dense gameplay moments.\nBalancing obstacle spacing and player movement.\nKeeping the project organized while adding features.",
+      solutions:
+        "Reduced unnecessary objects and tuned scene complexity.\nTested gameplay repeatedly and adjusted speed progression.\nUsed AI tools to debug errors and understand Unity behavior faster.",
+      future:
+        "Add more environments and mission types.\nImprove art polish and vehicle variety.\nPublish a public build with a trailer and store page."
+    },
+    {
+      id: "neon-grid-prototype",
+      slug: "neon-grid-prototype",
+      title: "Neon Grid Prototype",
+      type: "Arcade Prototype",
+      engine: "Unity",
+      status: "Prototype / Testing",
+      customTags: ["Prototype", "Arcade"],
+      description:
+        "Neon Grid Prototype is a sample arcade-style project for testing portfolio content. It demonstrates project screenshots, a gameplay video area, learning notes, issue tracking, and download links.",
+      detailDescription: "",
+      tools: "Unity\nC#\nPrototype design\nAI-assisted debugging",
+      thumbnail: "",
+      detailThumbnail: "",
+      screenshots: [],
+      descriptionHeading: "Description",
+      gameplayHeading: "Gameplay",
+      screenshotsHeading: "Screenshots",
+      devlogHeading: "Prototype Devlog",
+      devlogDescription: "This sample devlog area shows how a future YouTube video and short explanation will appear.",
+      learningHeading: "What I Learned",
+      difficultiesHeading: "What I Faced",
+      solutionsHeading: "How I Solved It",
+      downloadsHeading: "Downloads",
+      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      gameplayVideoFile: "",
+      devlogUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      apkUrl: "#",
+      projectFileUrl: "#",
+      githubUrl: "#",
+      learned:
+        "Created a fast test prototype structure.\nPracticed organizing project notes for a case-study page.\nLearned how to present gameplay ideas clearly.",
+      difficulties:
+        "Keeping the prototype simple and readable.\nChoosing screenshots that explain the gameplay quickly.",
+      solutions:
+        "Separated project overview, screenshots, video, and learning notes.\nKept placeholder content easy to replace from the admin dashboard.",
+      future:
+        "Replace placeholders with real gameplay screenshots.\nAdd a public build link and project file download."
+    }
+  ],
+  artworks: [
+    { id: "game-art", title: "Game Art", category: "Concept art", image: "" },
+    { id: "3d-models", title: "3D Models", category: "Blender experiment", image: "" },
+    { id: "runner-props", title: "Runner Props", category: "Game assets", image: "" },
+    { id: "concept-art", title: "Concept Art", category: "Mood exploration", image: "" }
+  ],
+  devlogs: [
+    {
+      id: "rush-devlog",
+      title: "Rush Horizon Devlog",
+      description: "A placeholder card for a future YouTube devlog about building the Android runner.",
+      youtubeUrl: "#"
+    },
+    {
+      id: "unity-notes",
+      title: "Unity Learning Notes",
+      description: "Paste a YouTube link later to turn this into an embedded development update.",
+      youtubeUrl: "#"
+    }
+  ],
+  certificates: [
+    {
+      id: "certificate-1",
+      title: "Unity Certificate",
+      description: "Add your certificate image, description, and optional verification link from admin.",
+      image: "",
+      linkEnabled: false,
+      linkUrl: "#"
+    },
+    {
+      id: "certificate-2",
+      title: "Game Development Certificate",
+      description: "A compact certificate card for portfolio proof.",
+      image: "",
+      linkEnabled: false,
+      linkUrl: "#"
+    },
+    {
+      id: "certificate-3",
+      title: "C# Certificate",
+      description: "Use this slot for programming or scripting certificates.",
+      image: "",
+      linkEnabled: false,
+      linkUrl: "#"
+    },
+    {
+      id: "certificate-4",
+      title: "AI Tools Certificate",
+      description: "Show learning achievements connected to AI-assisted workflows.",
+      image: "",
+      linkEnabled: false,
+      linkUrl: "#"
+    },
+    {
+      id: "certificate-5",
+      title: "Blender Certificate",
+      description: "Add Blender, 3D, or art workflow certificates here.",
+      image: "",
+      linkEnabled: false,
+      linkUrl: "#"
+    },
+    {
+      id: "certificate-6",
+      title: "Android Development Certificate",
+      description: "A place for mobile development or optimization certificates.",
+      image: "",
+      linkEnabled: false,
+      linkUrl: "#"
+    },
+    {
+      id: "certificate-7",
+      title: "Workshop Certificate",
+      description: "Use this for school, workshop, or event certificates.",
+      image: "",
+      linkEnabled: false,
+      linkUrl: "#"
+    }
+  ]
+};
+
+export function splitLines(value: string) {
+  return value
+    .split("\n")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+export function normalizeCmsContent(content: Partial<CmsContent>): CmsContent {
+  const rawSettings = content.settings as Partial<CmsContent["settings"]> & Record<string, unknown> | undefined;
+  const legacyAboutCards =
+    rawSettings?.aboutCards && Array.isArray(rawSettings.aboutCards)
+      ? (rawSettings.aboutCards as CmsAboutCard[])
+      : [
+          {
+            id: "unity-first",
+            title: String(rawSettings?.aboutCard1Title || defaultCmsContent.settings.aboutCards[0].title),
+            description: String(rawSettings?.aboutCard1Text || defaultCmsContent.settings.aboutCards[0].description)
+          },
+          {
+            id: "ai-assisted",
+            title: String(rawSettings?.aboutCard2Title || defaultCmsContent.settings.aboutCards[1].title),
+            description: String(rawSettings?.aboutCard2Text || defaultCmsContent.settings.aboutCards[1].description)
+          },
+          {
+            id: "android-focused",
+            title: String(rawSettings?.aboutCard3Title || defaultCmsContent.settings.aboutCards[2].title),
+            description: String(rawSettings?.aboutCard3Text || defaultCmsContent.settings.aboutCards[2].description)
+          }
+        ];
+  const merged = {
+    ...defaultCmsContent,
+    ...content,
+    profile: {
+      ...defaultCmsContent.profile,
+      ...content.profile,
+      socials: {
+        ...defaultCmsContent.profile.socials,
+        ...content.profile?.socials
+      }
+    },
+    settings: { ...defaultCmsContent.settings, ...content.settings, aboutCards: legacyAboutCards },
+    artworks: content.artworks ?? defaultCmsContent.artworks,
+    devlogs: content.devlogs ?? defaultCmsContent.devlogs,
+    certificates: content.certificates ?? defaultCmsContent.certificates
+  } as CmsContent;
+
+  merged.settings.aboutCards = (merged.settings.aboutCards.length ? merged.settings.aboutCards : defaultCmsContent.settings.aboutCards).map(
+    (card, index) => ({
+      id: card.id || `about-card-${index + 1}`,
+      title: card.title || `Card ${index + 1}`,
+      description: card.description || ""
+    })
+  );
+
+  Object.keys(defaultCmsContent.profile.socials).forEach((key) => {
+    const socialKey = key as keyof CmsContent["profile"]["socials"];
+    if (!merged.profile.socials[socialKey] || merged.profile.socials[socialKey] === "#") {
+      merged.profile.socials[socialKey] = defaultCmsContent.profile.socials[socialKey];
+    }
+  });
+
+  if (merged.profile.socials.instagram === "https://instagram.com/__.xyber.__") {
+    merged.profile.socials.instagram = defaultCmsContent.profile.socials.instagram;
+  }
+
+  const projects = content.projects?.length ? content.projects : defaultCmsContent.projects;
+  merged.projects = projects.map((project, index) => ({
+    ...defaultCmsContent.projects[Math.min(index, defaultCmsContent.projects.length - 1)],
+    ...project,
+    id: project.id || `project-${index + 1}`,
+    slug: project.slug || makeSlug(project.title || `project-${index + 1}`),
+    detailDescription: project.detailDescription || "",
+    thumbnail: project.thumbnail || "",
+    detailThumbnail: project.detailThumbnail || "",
+    screenshots: project.screenshots || [],
+    customTags: Array.isArray(project.customTags) ? project.customTags : [],
+    projectFileUrl: project.projectFileUrl || "#",
+    descriptionHeading: project.descriptionHeading || "Description",
+    gameplayHeading: project.gameplayHeading || "Gameplay",
+    screenshotsHeading: project.screenshotsHeading || "Screenshots",
+    devlogHeading: project.devlogHeading || "YouTube Devlog",
+    devlogDescription: project.devlogDescription || "Add a short devlog description from the admin dashboard.",
+    learningHeading: project.learningHeading || "What I Learned",
+    difficultiesHeading: project.difficultiesHeading || "What I Faced",
+    solutionsHeading: project.solutionsHeading || "How I Solved It",
+    downloadsHeading: project.downloadsHeading || "Downloads",
+    gameplayVideoFile: project.gameplayVideoFile || "",
+    devlogUrl: project.devlogUrl || "#"
+  }));
+
+  if (merged.projects.length < 2) {
+    merged.projects.push(defaultCmsContent.projects[1]);
+  }
+
+  merged.certificates = (merged.certificates.length ? merged.certificates : defaultCmsContent.certificates).map((certificate, index) => ({
+    ...defaultCmsContent.certificates[Math.min(index, defaultCmsContent.certificates.length - 1)],
+    ...certificate,
+    id: certificate.id || `certificate-${index + 1}`,
+    title: certificate.title || `Certificate ${index + 1}`,
+    description: certificate.description || "",
+    image: certificate.image || "",
+    linkEnabled: Boolean(certificate.linkEnabled),
+    linkUrl: certificate.linkUrl || "#"
+  }));
+
+  return merged;
+}
+
+export function makeSlug(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
